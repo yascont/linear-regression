@@ -1,19 +1,22 @@
 import json
+from pathlib import Path
+
+PARAMS_FILE = Path(__file__).resolve().with_name("params.json")
 
 def calculate(kms):
     try :
-        with open("params.json", "r") as file:
+        with PARAMS_FILE.open("r") as file:
             data = json.load(file)
-            estimated_price = kms * data['theta1'] + data['theta0']
+            estimated_price = data['theta0'] + (data['theta1'] * kms)
             print(estimated_price)
     except:
         print('invalid file')
 
 def main():
     try :
-        kms = int(input('how much kms? :' ))
+        kms = int(input('enter your car\'s mileage :' ))
         price = calculate(kms)
-    except valueError :
+    except :
         print('please enter a valid number')
 if __name__ == '__main__':
     main()
